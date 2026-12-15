@@ -9,7 +9,6 @@ soc=$(getprop ro.product.board)
 
 ui_print() {
   echo "ui_print $1" > "$OUTFD";
-  echo "ui_print" > "$OUTFD";
 }
 
 error() {
@@ -17,16 +16,21 @@ error() {
 }
 
 error_no_boot_image() {
-  error "Boot image for $device does not exist!"
+  error "! Boot image for $device does not exist"
 }
 
-ui_print "******************************"
-ui_print "LineageOS KSU kernel installer"
-ui_print "******************************"
-echo "ui_print Kernel by gavdoc38" > "$OUTFD"
-ui_print "Install script by Linux8081"
+ui_print "  _  __                    _ ____  _   _ "
+ui_print " | |/ /___ _ __ _ __   ___| / ___|| | | |"
+ui_print " | ' // _ \ '__| '_ \ / _ \ \___ \| | | |"
+ui_print " | . \  __/ |  | | | |  __/ |___) | |_| |"
+ui_print " |_|\_\___|_|  |_| |_|\___|_|____/ \___/ "
+ui_print "****************************************************"
+ui_print "kraZey90's exynos9810 LineageOS 24.0 KernelSU kernel"
+ui_print "by gavdoc38"
+ui_print "****************************************************"
+ui_print
 
-ui_print "Cleaning up..."
+ui_print "- Extracting files"
 if echo $soc | grep 'exynos9810'; then
   rm -rf /tmp/lineage
   mkdir -p /tmp/lineage
@@ -35,37 +39,37 @@ if echo $soc | grep 'exynos9810'; then
   rm -rf META-INF
 
   if echo $device | grep 'starlte'; then
-      ui_print "Detected starlte"
+      ui_print "- Detected starlte"
       if [ -e "starlte.img" ]; then
-        ui_print "Installing kernel..."
+        ui_print "- Installing kernel"
         dd if=/tmp/lineage/starlte.img of=$BOOT bs=4096
-        ui_print "Done!"
+        ui_print "- Done!"
       else
         error_no_boot_image
         exit 1
       fi
   elif echo $device | grep 'star2lte'; then
-      ui_print "Detected star2lte"
+      ui_print "- Detected star2lte"
       if [ -e "star2lte.img" ]; then
-        ui_print "Installing kernel..."
+        ui_print "- Installing kernel"
         dd if=/tmp/lineage/star2lte.img of=$BOOT bs=4096
-        ui_print "Done!"
+        ui_print "- Done!"
       else
         error_no_boot_image
         exit 1
       fi
   elif echo $device | grep 'crownlte'; then
-      ui_print "Detected crownlte"
+      ui_print "- Detected crownlte"
       if [ -e "crownlte.img" ]; then
-        ui_print "Installing kernel..."
+        ui_print "- Installing kernel"
         dd if=/tmp/lineage/crownlte.img of=$BOOT bs=4096
-        ui_print "Done!"
+        ui_print "- Done!"
       else
         error_no_boot_image
         exit 1
       fi
   else
-      ui_print "Device is not supported!"
+      ui_print "! Device is not supported"
       exit 1
   fi
 fi
