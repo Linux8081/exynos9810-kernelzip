@@ -61,14 +61,20 @@ jobs:
         id: date
         run: |
           echo "date=$(date +'%d.%m.%Y %H:%M')" >> $GITHUB_OUTPUT
+          
+      - name: Get tag timestamp
+        id: tdate
+        run: |
+          echo "date=$(date +'%Y%m%d-%H%M')" >> $GITHUB_OUTPUT
 
       - name: Create release
         uses: softprops/action-gh-release@v1
         with:
-          tag_name: gavdoc38-ksu_${{ github.run_id }}
-          name: "gavdoc38 KernelSU ${{ steps.date.outputs.date }}"
+          tag_name: gavdoc38-ksu_${{ steps.tdate.outputs.date }}
+          name: "exynos9810 LineageOS KernelSU kernel"
           body: |
-            ### KernelSU kernel for LineageOS 24.0 on Exynos 9810
-            - Kernel source: https://github.com/gavdoc38/android_kernel_samsung_exynos9810/releases
+            ### KernelSU kernel for kraZey90's exynos9810 LineageOS 24.0 ROM
+            - Build date: ${{ steps.date.outputs.date }}
+            - Kernel source: https://github.com/gavdoc38/android_kernel_samsung_exynos9810
           files: |
             exynos9810_gavdoc38-ksu.zip
