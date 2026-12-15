@@ -26,7 +26,7 @@ ui_print " | . \  __/ |  | | | |  __/ |___) | |_| |"
 ui_print " |_|\_\___|_|  |_| |_|\___|_|____/ \___/ "
 ui_print
 ui_print "***************************************************"
-ui_print "KernelSU kernel for kraZey90's exynos9810 LineageOS"1
+ui_print "KernelSU kernel for kraZey90's exynos9810 LineageOS"
 ui_print "by gavdoc38"
 ui_print "***************************************************"
 
